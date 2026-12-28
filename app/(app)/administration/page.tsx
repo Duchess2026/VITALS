@@ -1,0 +1,27 @@
+'use client';
+import { useState } from 'react';
+import { Empty, ErrorBox, Form, Heading, Input, Modal, Panel, Select, Table, Tag, useApp } from '@/components/ui';
+import { api, fmtDateTime, label, peso, useApi } from '@/lib/client';
+
+const TABS = { users: 'Staff', departments: 'Departments', services: 'Services and prices', roles: 'Roles' } as const;
+const YES: [string, string][] = [['yes', 'Yes'], ['no', 'No']], yn = (v: boolean | undefined) => v === false ? 'no' : 'yes';
+
+export default function Administration() {
+  const { notify } = useApp(), { data, error, reload } = useApi('admin'), [tab, setTab] = useState<keyof typeof TABS>('users'), [row, setRow] = useState<any>(null);
+  if (!data) return error ? <ErrorBox>{error}</ErrorBox> : <Empty>Loading…</Empty>;
+  const depts = data.departments.map((d: any) => [d.id, d.name] as [string, string]), close = () => setRow(null);
+  const save = async (d: Record<string, any>) => {
+    const b: any = { ...d }; for (const k of ['active', 'isClinical']) if (k in b) b[k] = b[k] === 'yes';
+    await api(`admin/${tab}${row.id ? `/${row.id}` : ''}`, row.id ? 'PATCH' : 'POST', b); close(); notify('Saved.'); reload();
+  };
+  const editBtn = (r: any) => <td><button className="text-btn" onClick={() => setRow(r)}>Edit</button></td>;
+  return <><Heading title="Administration" sub="Staff accounts, departments and prices.">{tab !== 'roles' && <button className="primary" onClick={() => setRow({})}>Add {{ users: 'staff', departments: 'department', services: 'service' }[tab]}</button>}</Heading><Panel>
+    <div className="tabs">{Object.entries(TABS).map(([k, t]) => <button key={k} className={tab === k ? 'selected' : ''} onClick={() => { setRow(null); setTab(k as any); }}>{t}</button>)}</div>
+    {tab === 'users' && <Table head={['Name', 'Role', 'Department', 'Last sign-in', 'Status', '']} empty="No staff.">{data.users.map((u: any) => <tr key={u.id}><td><b>{u.fullName}</b><small>{u.email}</small></td><td>{u.role.name}</td><td>{u.department?.name ?? '—'}</td><td>{fmtDateTime(u.lastLoginAt)}</td><td><Tag s={u.status} /></td>{editBtn(u)}</tr>)}</Table>}
+    {tab === 'departments' && <Table head={['Department', 'Code', 'Sees patients', 'Status', '']} empty="No departments.">{data.departments.map((d: any) => <tr key={d.id}><td><b>{d.name}</b></td><td>{d.code}</td><td>{d.isClinical ? 'Yes' : 'No'}</td><td><Tag s={d.active ? 'ACTIVE' : 'DISABLED'} /></td>{editBtn(d)}</tr>)}</Table>}
+    {tab === 'services' && <Table head={['Service', 'Category', 'Department', 'Price', 'Status', '']} empty="No services.">{data.services.map((s: any) => <tr key={s.id}><td><b>{s.name}</b><small>{s.code}</small></td><td>{label(s.category)}</td><td>{s.department?.name ?? 'All'}</td><td>{peso(s.price)}</td><td><Tag s={s.active ? 'ACTIVE' : 'DISABLED'} /></td>{editBtn(s)}</tr>)}</Table>}
+    {tab === 'roles' && <Table head={['Role', 'What it allows']} empty="No roles.">{data.roles.map((r: any) => <tr key={r.id}><td><b>{r.name}</b><small>{r.description}</small></td><td className="wrap">{r.permissions.map((p: any) => p.permission.description).join('; ')}</td></tr>)}</Table>}</Panel>
+    {row && tab === 'users' && <Modal title={row.id ? 'Edit staff' : 'Add staff'} onClose={close}><Form submit="Save" onCancel={close} onSubmit={save}><Input full label="Full name" name="fullName" defaultValue={row.fullName} required />{!row.id && <Input full label="Email" name="email" type="email" required />}<Select label="Role" name="roleId" required blank="Choose" defaultValue={row.roleId ?? ''} options={data.roles.map((r: any) => [r.id, r.name])} /><Select label="Department" name="departmentId" blank="None" defaultValue={row.departmentId ?? ''} options={depts} />{row.id && <Select label="Status" name="status" defaultValue={row.status} options={[['ACTIVE', 'Active'], ['DISABLED', 'Disabled']]} />}<Input full label={row.id ? 'New temporary password (leave empty to keep)' : 'Temporary password'} name="password" type="password" autoComplete="new-password" minLength={10} required={!row.id} /></Form></Modal>}
+    {row && tab === 'departments' && <Modal title={row.id ? 'Edit department' : 'Add department'} onClose={close}><Form submit="Save" onCancel={close} onSubmit={save}><Input label="Name" name="name" defaultValue={row.name} required /><Input label="Code" name="code" maxLength={10} defaultValue={row.code} required /><Select label="Sees patients" name="isClinical" defaultValue={yn(row.isClinical)} options={YES} /><Select label="Active" name="active" defaultValue={yn(row.active)} options={YES} /></Form></Modal>}
+    {row && tab === 'services' && <Modal title={row.id ? 'Edit service' : 'Add service'} sub="New prices apply to future charges only." onClose={close}><Form submit="Save" onCancel={close} onSubmit={save}><Input label="Name" name="name" defaultValue={row.name} required /><Input label="Code" name="code" maxLength={20} defaultValue={row.code} required /><Select label="Category" name="category" defaultValue={row.category} options={['CONSULTATION', 'LABORATORY', 'IMAGING', 'PROCEDURE', 'OTHER'].map(c => [c, label(c)])} /><Input label="Price (PHP)" name="price" type="number" min={0} step="0.01" defaultValue={row.price} required /><Select label="Department" name="departmentId" blank="All" defaultValue={row.departmentId ?? ''} options={depts} /><Select label="Active" name="active" defaultValue={yn(row.active)} options={YES} /></Form></Modal>}</>;
+}

@@ -1,0 +1,2 @@
+# Keep LF everywhere: Prisma checksums migration files, so changed line endings look like edits.
+* text=auto eol=lf

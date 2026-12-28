@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VITALS process flow</title>
+<meta name="claude:search" content="Process flow diagram of the VITALS patient information system. Shows a patient visit from registration to payment, with the staff role behind each step, then record statuses, automatic actions and supporting roles. A flowchart in navy, blue and teal. Also called a workflow or patient journey map.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#081a2b);--ink:light-dark(#14283b,#e6eff8);--soft:light-dark(#50657a,#a5bace);--navy:light-dark(#12385d,#0d2c4a);--box:light-dark(#e7f1fb,#123454);--line:light-dark(#1677d2,#56a8f0);--teal:light-dark(#0f766e,#5fd0c3);--rule:light-dark(#d3dfea,#24425e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.1;margin:0}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:20px}h3{font-size:18px}p{margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+header{background:var(--navy);color:#fff}header p{margin-top:12px;color:#d3e4f4;max-width:66ch}
+.step{background:var(--box);border-radius:12px;padding:16px}.step b{display:block;color:var(--teal);font-size:14px;margin-bottom:4px}.step p{font-size:15px;margin-top:6px;color:var(--soft)}
+.main{list-style:none;padding:0;margin-block:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px}
+.main li{position:relative}.main li+li::before{content:"";position:absolute;left:-27px;top:50%;width:18px;border-top:3px solid var(--line)}.main li+li::after{content:"";position:absolute;left:-14px;top:calc(50% - 5px);border:6.5px solid transparent;border-left:10px solid var(--line);border-right:0}
+.main li:last-child,.key{background:var(--navy);color:#fff}.main li:last-child :is(b,p),.key :is(b,p){color:#cfe3f6}
+svg{display:block;width:100%;height:46px}path{fill:none;stroke:var(--line);stroke-width:3}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,40px)}.col{display:flex;flex-direction:column}.col .step:last-child{flex:1}
+.down{width:3px;height:26px;background:var(--line);margin-inline:auto}.key{text-align:center}
+.rec{display:grid;grid-template-columns:170px minmax(0,1fr) 250px;gap:8px 24px;padding-block:14px;border-top:1px solid var(--rule);align-items:center}
+.path{display:flex;flex-wrap:wrap;gap:6px 24px}.path span{position:relative;background:var(--box);border-radius:7px;padding:4px 10px;font-size:15px}.path span:not(:last-child)::after{content:"→";position:absolute;right:-20px;color:var(--line);font-weight:700}.rec p{font-size:15px;color:var(--soft)}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}dl{margin:0}dt{font-weight:700;border-top:1px solid var(--rule);padding-top:12px}dd{margin:2px 0 14px;color:var(--soft)}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr);gap:28px}.main li+li::before{left:50%;top:-25px;width:0;height:16px;border-top:0;border-left:3px solid var(--line)}.main li+li::after{left:calc(50% - 5px);top:-12px;border:6.5px solid transparent;border-top:10px solid var(--line);border-bottom:0}.rec{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr)}.step{padding:13px}}
+@media print{.step,.rec,dl{break-inside:avoid}.band{padding-block:20px}}
+</style></head><body>
+<header class="band"><h1>How a patient visit moves through VITALS</h1><p>Each role completes its step, and the system passes the patient to the next one. VITALS stands for Versatile Informatics and Triage-Accelerated Lifesaving System.</p></header>
+<main>
+<section class="band" aria-label="Visit flow">
+<ol class="main">
+<li class="step"><b>Reception</b><h3>Register</h3><p>Check for duplicates, record privacy consent, issue a patient number.</p></li>
+<li class="step"><b>Reception or patient</b><h3>Book</h3><p>Reception books or adds a walk-in. Portal patients request a time, and reception confirms it.</p></li>
+<li class="step"><b>Reception</b><h3>Check in</h3><p>The patient gets a queue number. Walk-ins are checked in at once.</p></li>
+<li class="step"><b>Nurse</b><h3>Triage</h3><p>Record vital signs and allergies.</p></li>
+<li class="step"><b>Physician</b><h3>Consult</h3><p>Write the note and diagnosis, order tests, prescribe.</p></li>
+</ol>
+<svg class="fork" aria-hidden="true"><path/></svg>
+<div class="two">
+<div class="col"><div class="step"><b>Laboratory or radiology</b><h3>Run the tests</h3><p>Collect the sample or take the image, then enter the result.</p></div><div class="down"></div><div class="step"><b>Second staff member</b><h3>Verify the result</h3><p>The physician is notified and can share it with the patient.</p></div></div>
+<div class="col"><div class="step"><b>Physician</b><h3>Sign the note</h3><p>The note locks. Later changes are added as addenda.</p></div><div class="down"></div><div class="step"><b>Pharmacist</b><h3>Dispense</h3><p>Give all or part of the medicine, or reject with a reason.</p></div></div>
+</div>
+<svg class="join" aria-hidden="true"><path/></svg>
+<div class="step key"><b>Cashier</b><h3>Bill and receive payment</h3><p>Charges become an invoice, and payments settle it.</p></div>
+<svg class="fork" aria-hidden="true"><path/></svg>
+<div class="two"><div class="step"><b>Cashier</b><h3>If insured: claim</h3><p>Track the PhilHealth, HMO or insurance claim. It is filed through the payer's own system.</p></div><div class="step"><b>Cashier, then institute administrator</b><h3>If needed: refund</h3><p>The cashier requests it, and the administrator decides.</p></div></div>
+</section>
+<section class="band"><h2>Every record follows a fixed path</h2><div id="recs"></div></section>
+<section class="band"><div class="notes">
+<div><h2>VITALS does this on its own</h2><dl><dt>Creates charges</dt><dd>When a test is collected or performed, a note is signed, or medicine is dispensed.</dd><dt>Routes the work</dt><dd>Tests go out as soon as they are ordered. Prescriptions reach the pharmacy once the note is signed.</dd><dt>Updates stock</dt><dd>Each hand-out lowers the count, and pharmacists are alerted when it runs low.</dd><dt>Reminds patients</dt><dd>The day before a confirmed appointment. Email and SMS need a messaging gateway.</dd></dl></div>
+<div><h2>These roles support the visit</h2><dl><dt>Institute administrator</dt><dd>Provider schedules, care teams, refund decisions and reports.</dd><dt>System administrator</dt><dd>Staff accounts, departments, prices and connections to other systems.</dd><dt>Records officer</dt><dd>Patient documents.</dd><dt>Auditor</dt><dd>The audit log, reports and alerts about emergency chart access.</dd></dl></div>
+</div></section>
+</main>
+<script>{
+const R=[['Appointment','Requested,Confirmed,Checked in,In consultation,Completed','Or cancelled, no-show'],['Consultation note','In progress,Signed','Amended if an addendum is added'],['Test order','Ordered,Collected,Resulted,Verified','Or returned for correction, cancelled'],['Prescription','Pending,Partially dispensed,Dispensed','Or rejected, closed early, cancelled'],['Invoice','Unpaid,Partially paid,Paid','Or refunded, void'],['Claim','Draft,Submitted,Approved,Paid','Or denied and refiled, cancelled']];
+document.getElementById('recs').innerHTML=R.map(([n,p,o])=>`<div class="rec"><h3>${n}</h3><div class="path">${p.split(',').map(s=>`<span>${s}</span>`).join('')}</div><p>${o}</p></div>`).join('');
+const flow=document.querySelector('.main').parentElement;
+const draw=()=>{for(const g of flow.querySelectorAll('svg')){const x0=g.getBoundingClientRect().left,mid=e=>{const b=e.getBoundingClientRect();return Math.round(b.left+b.width/2-x0)};
+const fork=g.classList.contains('fork'),one=fork?g.previousElementSibling:g.nextElementSibling,two=fork?g.nextElementSibling:g.previousElementSibling,c=mid(one.matches('.main')?one.lastElementChild:one),[a,b]=[...two.children].map(mid),lo=Math.min(a,c),hi=Math.max(b,c);
+g.firstElementChild.setAttribute('d',fork?`M${c} 0V20M${lo} 20H${hi}M${a} 18.5V46M${b} 18.5V46`:`M${a} 0V25.5M${b} 0V25.5M${lo} 24H${hi}M${c} 24V46`)}};
+const sizes=new ResizeObserver(draw);sizes.observe(flow);
+}</script></body></html>

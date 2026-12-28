@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.next-test/
+.env
+.pgdata/
+.pgdata.log
+storage/
+storage-test/
+*.tsbuildinfo
+.backups/

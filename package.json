@@ -1,0 +1,40 @@
+{
+  "name": "vitals",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "predev": "node --env-file=.env scripts/db.mjs start",
+    "dev": "next dev -H localhost",
+    "build": "next build",
+    "prestart": "node --env-file=.env scripts/db.mjs start",
+    "start": "next start -H localhost",
+    "mllp": "node --env-file=.env scripts/mllp.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --env-file=.env scripts/test.mjs",
+    "db:start": "node --env-file=.env scripts/db.mjs start",
+    "db:stop": "node --env-file=.env scripts/db.mjs stop",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "node --env-file=.env prisma/seed.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.5.0",
+    "lucide-react": "^0.468.0",
+    "next": "^15.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "prisma": "^6.5.0",
+    "typescript": "^5.8.2"
+  },
+  "description": "VITALS: Versatile Informatics and Triage-Accelerated Lifesaving System",
+  "engines": {
+    "node": ">=20.12"
+  }
+}
